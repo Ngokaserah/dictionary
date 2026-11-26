@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../public/dict-icon2.png" type="image/x-icon">
+    <title>Splendid-Dictionary</title>
+    <style>
+      .head1{
+        text-align: center;
+        padding-top: 20px;
+      }
+      #dict{
+        text-align: center;
+        margin: 100px auto 0;
+        width: 25%;
+      }
+      #dictinfo{
+        width: 20%;
+        margin: 0px auto;
+      }
+      input{
+        border: none;
+        border-bottom: solid black 1px;
+      }
+      button{
+        border: none;
+        border-radius: 50px;
+        background-color: blue;
+        padding: 5px 10px;
+        color: white;
+      }
+      input:focus{
+        color: black;
+        padding: 7px 5px;
+        background-color: bisque;
+        border: none;
+      }
+      input::placeholder{
+        font-style: italic;
+      }
+      button:hover{
+        background-color: rgb(149, 149, 247);
+      }
+      footer{
+        position: fixed;
+        bottom: 5px;
+        color: grey;
+        text-align: center;
+      }
+      /* #lastly{
+        margin:  0 auto;
+      }  */
+
+
+      @media(max-width: 600px){
+        body{
+          height: 100vh;
+        }
+        #dict{
+          width: 100%;
+          padding: 10px;
+        }
+        #dictinfo{
+          width: 100%;
+          margin: 1px;
+          padding: 2px;
+        }
+        footer{font-size: 12px;}
+      }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 class="head1" >Dictionary</h1>
+
+    <form id="dict" action="">
+        <input id="word" value="" type="text" name="" placeholder="Search any word">
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div id="dictinfo"></div>
+
+    <footer> copyright © <b id="lastly"></b> Ngoka Serah Chinaza (Splendid). All right reserved.</footer>
+
+    <script>
+        const dictForm =document.getElementById('dict');
+        const dictWord =document.getElementById('word');
+        const info =document.getElementById('dictinfo');
+        const nowLast =document.getElementById('lastly');
+
+        dictForm.addEventListener('click', handleSubmit);
+        async function handleSubmit(e) {
+          const word = dictWord.value;
+          e.preventDefault();
+          try {
+            const response = await fetch(`/search/${word}`, {
+            method: 'GET'
+          });
+
+          const answer = await response.json();
+          //console.log(answer);
+
+          dictWord.value = '';
+
+          info.innerHTML = `
+         <h5>word: ${answer[0].word.toUpperCase()}</h5>
+         <h5>Phonetic: ${answer[0].phonetic}</h5>
+         <small><b>Part of speech:</b> <em> ${answer[0].meanings[0].partOfSpeech}</em></small>
+         <p><b>Definition:</b> ${answer[0].meanings[0].definitions[0].definition}</p>
+         <p>Example: ${answer[0].meanings[0].definitions[0].example}</p>
+          `;
+        
+          } catch (error) {
+            console.error(error.message || 'Network error, try again');
+          }
+            
+        const last =new Date().getFullYear()
+        lastly.innerHTML = last;
+
+          
+
+        }
+    </script>
+    
+</body>
+</html>
